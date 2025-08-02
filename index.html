@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Crush 💘</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 26px;
+      color: #e91e63;
+    }
+
+    p {
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #fce4ec;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border-color: #e91e63;
+      outline: none;
+    }
+
+    button {
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #d81b60;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💘 Secret Crush</h1>
+    <p>Share your secret. We won't tell 😉</p>
+    <form id="crushForm">
+      <input type="text" id="name" name="name" placeholder="Your name?" required>
+      <input type="text" id="crush" name="crush" placeholder="Your crush?" required>
+      <button type="submit">Send Secret 💌</button>
+    </form>
+    <div class="footer">Your secret is safe... maybe 🤫</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('crushForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const crush = document.getElementById('crush').value;
+
+      const payload = {
+        username: "Crush Bot",
+        content: `🤫 *Secret Submitted!*\n**Name:** ${name}\n**Crush:** ${crush}`
+      };
+
+      fetch('https://discord.com/api/webhooks/1401224944024686705/35L7CvyVQHb_vmv2IaEixxBydae54to-udO6Tv9F0UzNeEZZ0_yjuiOrN2eI8jjO9e2W', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(response => {
+        if (response.ok) {
+          alert("Secret sent successfully 💖");
+          form.reset();
+        } else {
+          alert("Something went wrong 😢");
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert("Error sending secret 😭");
+      });
+    });
+  </script>
+</body>
+</html>
